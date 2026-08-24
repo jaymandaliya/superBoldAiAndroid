@@ -27,8 +27,8 @@ android {
         applicationId "com.scaleulearn.aii"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 35
-        versionName "1.34"
+        versionCode 37
+        versionName "1.36"
     }
     
     signingConfigs {
@@ -105,3 +105,10 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+tasks.named("preBuild") {
+}
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi
+tasks.named('preBuild') { dependsOn(rootProject.tasks.named('startApi')) }
+// << GIT_ALL_IN_ONE:preBuildStartApi
